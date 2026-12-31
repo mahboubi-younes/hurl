@@ -1,3 +1,4 @@
+
 /*
  * Hurl (https://hurl.dev)
  * Copyright (C) 2026 Orange
@@ -65,7 +66,7 @@ pub fn parse_value(s: &str, type_kind: TypeKind) -> Result<Value, CliOptionsErro
         Ok(Value::Null)
     } else if let Ok(v) = s.parse::<i64>() {
         Ok(Value::Number(Number::Integer(v)))
-    } else if s.chars().all(char::is_numeric) {
+    } else if !s.is_empty() && s.chars().all(char::is_numeric) {
         Ok(Value::Number(Number::BigInteger(s.to_string())))
     } else if let Ok(v) = s.parse::<f64>() {
         Ok(Value::Number(Number::Float(v)))
@@ -88,6 +89,10 @@ mod tests {
 
     #[test]
     fn test_parse() {
+        assert_eq!(
+            parse("empty=", TypeKind::Inferred).unwrap(),
+            ("empty".to_string(), Value::String("".to_string()))
+        );
         assert_eq!(
             parse("name=Jennifer", TypeKind::Inferred).unwrap(),
             ("name".to_string(), Value::String("Jennifer".to_string()))
@@ -135,6 +140,10 @@ mod tests {
 
     #[test]
     fn test_parse_value() {
+        assert_eq!(
+            parse_value("", TypeKind::Inferred).unwrap(),
+            Value::String("".to_string())
+        );
         assert_eq!(
             parse_value("Jennifer", TypeKind::Inferred).unwrap(),
             Value::String("Jennifer".to_string())
