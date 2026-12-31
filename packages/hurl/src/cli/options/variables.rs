@@ -1,4 +1,3 @@
-
 /*
  * Hurl (https://hurl.dev)
  * Copyright (C) 2026 Orange
